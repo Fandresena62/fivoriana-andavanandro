@@ -57,16 +57,17 @@ fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;
 .hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.hc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}.hc h3{text-align:center;background:#5b73c433;border-radius:6px;padding:12px;margin:0 0 6px}.hc button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .mdl{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:12px}.mdl>div{background:var(--card);border-radius:12px;padding:14px;max-width:480px;width:100%;max-height:80vh;overflow:auto}
 .gt{overflow-x:auto}.gt table{border-collapse:collapse;width:100%;font-size:13px}.gt td,.gt th{border-bottom:1px solid var(--line);padding:3px;min-width:150px;text-align:left;vertical-align:top}.gt td select{width:calc(100% - 46px)}.gt td.gs{color:#fff;font-weight:700;text-align:center}
-@media print{.pg{break-after:page}.pg:last-child{break-after:auto}.pg header{display:flex!important;justify-content:space-between;text-align:left!important;border:0!important}
-.pg header{font-size:15px;margin-bottom:6px}.pg header b+b{text-align:right}
+@media print{.pg{break-after:page}.pg:last-child{break-after:auto}.pg > .printhead{display:block!important;text-align:center!important;border:0!important}
+ .pg > .printhead{font-size:15px;margin-bottom:6px}
  .s140{font-size:12.5px;line-height:1.24;color:#172536}.s140.z1{font-size:14px}.s140.z2{font-size:16px}.s140.z1 td{padding:.3em .48em}.s140.z2 td{padding:.22em .42em}.s140.z0 td{padding:.24em .48em}.s140.z0 table{margin-bottom:5mm}
  .s140 table{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:5mm;border:1px solid #bac6d5;break-inside:avoid}
  .s140 td{padding:.22em .48em;border-bottom:1px solid #d7dee8;vertical-align:middle;overflow-wrap:anywhere}
- .s140 .wt{background:#203a5e;color:#fff;font-size:1.16em;letter-spacing:.04em;text-align:center;padding:.34em}
+ .s140 .wt{background:#203a5e;color:#fff;font-size:1.05em;letter-spacing:.02em;text-align:left;padding:.42em .55em}
+ .s140 .weekhead{display:flex;justify-content:space-between;align-items:center;gap:8mm}.s140 .weekhead>div{min-width:0}.s140 .weekhead>div:last-child{text-align:right}.s140 .weekhead small{display:block;color:#d9e3f1;font-size:.72em;letter-spacing:.12em;font-weight:700}.s140 .weekhead b{display:block;color:#fff;font-size:1.02em;line-height:1.2}
  .s140 .h{width:3.3em;font-weight:700;color:#496078;font-variant-numeric:tabular-nums}.s140 .n{width:42%;border-left:1px solid #d1d9e4;background:#f7f9fc;text-transform:none}.s140 .n b,.s140 .n span{display:block}.s140 .n b{font-size:1.02em}
  .s140 em{float:right;font-style:normal;font-size:.82em;color:#52677e}.s140 small{color:#52677e;white-space:normal}
  .s140 .sc th{background:#edf2f7;color:#263a50;border-top:1px solid #c5cfda;border-bottom:1px solid #c5cfda;border-left:3px solid var(--c);text-align:left;padding:.34em .52em;font-size:.9em;letter-spacing:.045em}
- .s140 .n .assignee{display:flex;align-items:baseline;gap:.45em;margin:.08em 0}.s140 .n .assignee small{display:inline-block;min-width:5.8em;font-size:.76em;font-weight:700;color:#52677e}.s140 .n .assignee b{display:inline;font-size:.96em}
+ .s140 .n .assignee{display:flex;align-items:baseline;justify-content:center;gap:.45em;margin:.08em 0}.s140 .n .assignee small{display:inline-block;min-width:5.8em;font-size:.76em;font-weight:700;color:#52677e}.s140 .n .assignee b{display:inline;font-size:.96em;text-transform:uppercase}.s140 .tt small{display:inline-block;float:right;margin-left:4px;padding:1px 6px;border-radius:10px;background:#e7edf6;color:#203a5e;font-size:.78em;font-weight:700}
  .s140.m1 .wt{background:#fff;color:#203a5e;border-bottom:2px solid #203a5e}.s140.m1 .sc th{color:#263a50;border-left-color:#52677e}
 .s89{display:grid;grid-template-columns:1fr 1fr;gap:8mm;align-content:start}.s89.n1{grid-template-columns:90mm}.sl{border:1px dashed #000;padding:5mm;break-inside:avoid;font-size:12px}.sl h4{text-align:center;margin:0 0 8px}.sl p{margin:7px 0}.mdl{display:none}
 @page{size:A4 portrait;margin:9mm}
@@ -176,7 +177,7 @@ function s140(w){var p=(S.hm||"18:00").split(":"),t=p[0]*60+ +p[1],num=0;
  var sec=function(n,c){return '<tr class="sc" style="--c:'+c+'"><th colspan="3">'+n+'</th></tr>'};
  var tr=function(title,who,m){var h=p2(t/60|0)+":"+p2(t%60);t+=m;return '<tr><td class="h">'+h+'</td><td class="tt">'+title+'</td><td class="n">'+who+'</td></tr>'};
  var nm=function(a,b){return '<b>'+esc(a||"")+'</b>'+(b?'<span>'+esc(b)+'</span>':'')},pt=function(n,m){return (++num)+'. '+esc(n)+' <small>('+m+' min)</small>'},so=w.so||[],song=function(i,r){return '♫ Hira '+esc(so[i]||"")+(r?' <em>'+r+'</em>':'')};
-  var h='<colgroup><col style="width:3.3em"><col><col style="width:42%"></colgroup><thead><tr><th class="wt" colspan="3">'+rng(w.d)+'</th></tr></thead>';if(w.z)return '<table>'+h+'<tr><td colspan="3">'+esc(w.zn||"Tsy misy fivoriana")+'</td></tr></table>';
+  var h='<colgroup><col style="width:3.3em"><col><col style="width:42%"></colgroup><thead><tr><th class="wt" colspan="3"><div class="weekhead"><div><small>HERINANDRO</small><b>'+rng(w.d)+'</b></div><div><small>MPITARI-DRAHARAHA</small><b>'+esc(w.ch||"—")+'</b></div></div></th></tr></thead>';if(w.z)return '<table>'+h+'<tr><td colspan="3">'+esc(w.zn||"Tsy misy fivoriana")+'</td></tr></table>';
   h+=tr('Teny fampidirana <em>Mpitari-draharaha</em>',nm(w.ch),1)+tr(song(0,"Vavaka"),nm(w.vo),5)+sec("HARENA AVY AO AMIN’NY TENIN’ANDRIAMANITRA","#24606b");
  h+=tr(pt(w.a.t||"Lahateny",w.a.m),nm(w.a.w),+w.a.m)+tr(pt("Vatosoa ara-panahy",w.g.m),nm(w.g.w),+w.g.m)+tr(pt(w.k.t?"Famakiana Baiboly: "+w.k.t:"Famakiana Baiboly",w.k.m),nm(w.k.w),+w.k.m+1)+sec("FAMPIOFANANA AMIN’NY FANOMPOANA","#8a5d00");
   w.f.forEach(function(x){var ass="",helper=x.h&&!x.o?x.h:"";if(x.w)ass+='<span class="assignee"><small>'+esc(rl(x))+'</small><b>'+esc(x.w)+'</b></span>';if(helper)ass+='<span class="assignee"><small>Mpanampy</small><b>'+esc(helper)+'</b></span>';h+=tr(pt(x.t||"Anjara",x.m),ass||"—",+x.m+1)});
@@ -188,7 +189,7 @@ function s89(w){if(w.z)return [];var l=[],num=3;if(w.k.w)l.push([w.k.w,"",3]);w.
 function pgo(){var v=function(i){return document.getElementById(i)},a=v("pa").value,z=v("pz").value,r=function(n){return +document.querySelector("[name="+n+"]:checked").value};
  S.hm=v("ph").value||"18:00";S.pr={s140:v("c1").checked,s89:v("c2").checked,m:r("pm"),n:r("pn"),z:+v("ps").value};save();
  var ws=S.w.filter(function(w){return w.d>=a&&w.d<=z}),o="",i;if(!ws.length||!(S.pr.s140||S.pr.s89)){toast("Jereo ny daty sy ny safidy.");return}
- var k=S.pr.z?1:2;if(S.pr.s140)for(i=0;i<ws.length;i+=k)o+='<section class="pg s140 z'+S.pr.z+' m'+S.pr.m+'"><header><b>Fandaharam-pivoriana andavanandro</b><b>'+esc(S.c)+'</b></header>'+ws.slice(i,i+k).map(s140).join("")+'</section>';
+  var k=S.pr.z?1:2;if(S.pr.s140)for(i=0;i<ws.length;i+=k)o+='<section class="pg s140 z'+S.pr.z+' m'+S.pr.m+'"><header class="printhead"><h1>FIVORIANA ANDAVANANDRO</h1><p>'+esc(S.c||"")+'</p><span class="mo">'+MG[+ws[i].d.slice(5,7)-1].toUpperCase()+' '+ws[i].d.slice(0,4)+'</span></header>'+ws.slice(i,i+k).map(s140).join("")+'</section>';
  if(S.pr.s89){var sl9=[].concat.apply([],ws.map(s89)),n=S.pr.n;for(i=0;i<sl9.length;i+=n)o+='<section class="pg s89 n'+n+'">'+sl9.slice(i,i+n).join("")+'</section>'}
  document.querySelector(".mdl").remove();document.getElementById("out").innerHTML=o;window.print()}
 function peopleH(){document.body.classList.toggle("form",PF!==null);

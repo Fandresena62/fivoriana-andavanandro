@@ -18,3 +18,4 @@ Framework Preset: **Other** · Build Command: *(foana)* · Output Directory: *(f
 - Rehefa mampiditra Taridalana amin’ny lahatsoratra misy andalana misaraka toy ny "Hira 12", dia alaina ho azy ny hira telo voalohany hita isaky ny herinandro.
 - Ny fakana hira dia mahazaka lohateny toy ny “Hira 1 sy Vavaka”, “Hira 44”, ary “Teny Famaranana | Hira 33 sy Vavaka”.
 - Ny fanontana S-140 dia apetraka ho herinandro 2 isaky ny pejy A4, miaraka amin’ny anjara “Mpianatra” sy “Mpanampy” aseho mazava.
+- Nohavaozina ny lohatenin’ny pejy sy ny karatra herinandro mba hanaraka ny endrika ao amin’ny PDF nomena, nefa notazonina avokoa ny hira, vavaka, fotoana ary anjara.
