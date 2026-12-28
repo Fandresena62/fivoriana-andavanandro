@@ -17,3 +17,4 @@ Framework Preset: **Other** · Build Command: *(foana)* · Output Directory: *(f
 - Mpitari-draharaha no miseho alohan’ny vavaka fanokafana amin’ny takelaka S-140.
 - Rehefa mampiditra Taridalana amin’ny lahatsoratra misy andalana misaraka toy ny "Hira 12", dia alaina ho azy ny hira telo voalohany hita isaky ny herinandro.
 - Ny fakana hira dia mahazaka lohateny toy ny “Hira 1 sy Vavaka”, “Hira 44”, ary “Teny Famaranana | Hira 33 sy Vavaka”.
+- Ny fanontana S-140 dia apetraka ho herinandro 2 isaky ny pejy A4, miaraka amin’ny anjara “Mpianatra” sy “Mpanampy” aseho mazava.
