@@ -19,3 +19,4 @@ Framework Preset: **Other** · Build Command: *(foana)* · Output Directory: *(f
 - Ny fakana hira dia mahazaka lohateny toy ny “Hira 1 sy Vavaka”, “Hira 44”, ary “Teny Famaranana | Hira 33 sy Vavaka”.
 - Ny fanontana S-140 dia apetraka ho herinandro 2 isaky ny pejy A4, miaraka amin’ny anjara “Mpianatra” sy “Mpanampy” aseho mazava.
 - Nohavaozina ny lohatenin’ny pejy sy ny karatra herinandro mba hanaraka ny endrika ao amin’ny PDF nomena, nefa notazonina avokoa ny hira, vavaka, fotoana ary anjara.
+- Nitarina ny tsanganan’anarana amin’ny fanontana ary avela hiforitra amin’ny andalana ny anarana lava.
