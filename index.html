@@ -59,9 +59,9 @@ fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;
 .gt{overflow-x:auto}.gt table{border-collapse:collapse;width:100%;font-size:13px}.gt td,.gt th{border-bottom:1px solid var(--line);padding:3px;min-width:150px;text-align:left;vertical-align:top}.gt td select{width:calc(100% - 46px)}.gt td.gs{color:#fff;font-weight:700;text-align:center}
 @media print{.pg{break-after:page}.pg:last-child{break-after:auto}.pg > .printhead{display:block!important;text-align:center!important;border:0!important}
  .pg > .printhead{font-size:15px;margin-bottom:6px}
-  .s140{font-size:11.5px;line-height:1.2;color:#172536}.s140.z1{font-size:14px}.s140.z2{font-size:16px}.s140.z1 td{padding:.28em .44em}.s140.z2 td{padding:.2em .38em}.s140.z0 td{padding:.18em .4em}.s140.z0 table{margin-bottom:3.5mm}
-  .s140 table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-bottom:3.5mm;border:1px solid #bac6d5;border-radius:6px;overflow:hidden;break-inside:avoid}
-  .s140 td{padding:.18em .4em;border-bottom:1px solid #d7dee8;vertical-align:middle;overflow-wrap:anywhere}
+   .s140{font-size:12px;line-height:1.24;color:#172536}.s140.z1{font-size:14.5px}.s140.z2{font-size:16px}.s140.z1 td{padding:.3em .44em}.s140.z2 td{padding:.22em .38em}.s140.z0 td{padding:.25em .42em}.s140.z0 table{margin-bottom:5mm}
+   .s140 table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-bottom:5mm;border:1px solid #bac6d5;border-radius:6px;overflow:hidden;break-inside:avoid}
+   .s140 td{padding:.25em .42em;border-bottom:1px solid #d7dee8;vertical-align:middle;overflow-wrap:anywhere}
  .s140 .wt{background:#203a5e;color:#fff;font-size:1.05em;letter-spacing:.02em;text-align:left;padding:.42em .55em}
   .s140 .weekhead{display:flex;justify-content:space-between;align-items:center;gap:8mm}.s140 .weekhead>div{min-width:0}.s140 .weekhead>div:last-child{text-align:right}.s140 .weekhead small{display:block;color:#d9e3f1;font-size:.72em;letter-spacing:.12em;font-weight:700}.s140 .weekhead b{display:block;color:#fff;font-size:1.02em;line-height:1.2}.s140 .weekhead>div:last-child b{text-transform:uppercase}
   .s140 .h{width:4.5em;font-weight:700;color:#496078;font-variant-numeric:tabular-nums;white-space:nowrap}.s140 .n{width:54%;border-left:1px solid #d1d9e4;background:#f7f9fc;text-transform:none}.s140 .n b,.s140 .n span{display:block}.s140 .n b{font-size:1.02em}
@@ -182,7 +182,7 @@ function s140(w){var p=(S.hm||"18:00").split(":"),t=p[0]*60+ +p[1],num=0;
   h+=tr(pt(w.a.t||"Lahateny",w.a.m),nm(w.a.w),+w.a.m)+tr(pt("Vatosoa ara-panahy",w.g.m),nm(w.g.w),+w.g.m)+tr(pt(w.k.t?"Famakiana Baiboly: "+w.k.t:"Famakiana Baiboly",w.k.m),nm(w.k.w),+w.k.m+1)+sec("FAMPIOFANANA AMIN’NY FANOMPOANA","#b8862b");
   w.f.forEach(function(x){var ass="",helper=x.h&&!x.o?x.h:"";if(x.w)ass+='<span class="assignee"><small>'+esc(rl(x))+'</small><b>'+esc(x.w)+'</b></span>';if(helper)ass+='<span class="assignee"><small>Mpanampy</small><b>'+esc(helper)+'</b></span>';h+=tr(pt(x.t||"Anjara",x.m),ass||"—",+x.m+1)});
   h+=sec("NY FIAINANTSIKA KRISTIANINA","#b4443c")+tr(song(1),"",5);w.l.forEach(function(x){h+=tr(pt(x.t||"Anjara",x.m),nm(x.w),+x.m)});
- h+=w.cv?tr(pt(w.ct||"Lahateny ataon’ny Mpiandraikitry ny Faritra",w.b.m),nm(w.cn),+w.b.m):tr(pt("Fianarana Baiboly",w.b.m),nm(w.b.w,w.b.r),+w.b.m);
+  h+=w.cv?tr(pt(w.ct||"Lahateny ataon’ny Mpiandraikitry ny Faritra",w.b.m),nm(w.cn),+w.b.m):tr(pt("Fianarana Baiboly",w.b.m),nm(w.b.w,w.b.r?"Mpamaky fehitsoratra: "+w.b.r:""),+w.b.m);
  return '<table>'+h+tr("Teny famaranana",nm(w.ch),3)+tr(song(2,"Vavaka"),nm(w.v),0)+'</table>'}
 function s89(w){if(w.z)return [];var l=[],num=3;if(w.k.w)l.push([w.k.w,"",3]);w.f.forEach(function(x){num++;if(x.w)l.push([x.w,x.s&&!x.o?x.h:"",num])});
  return l.map(function(a){return '<div class="sl"><h4>ANJARA AMIN’NY FIVORIANA ANDAVANANDRO</h4><p>Anarana: <b>'+esc(a[0])+'</b></p><p>Mpanampy: <b>'+esc(a[1]||"")+'</b></p><p>Daty: <b>'+fdt(w.d)+'</b></p><p>Anjara faha: <b>'+a[2]+'</b></p><p>☒ Efitrano lehibe<br>☐ Efitrano fanampiny 1<br>☐ Efitrano fanampiny 2</p><p><small>Jereo ao amin’ny Taridalana ny loharanon-kevitra sy ny lesona.</small></p></div>'})}
