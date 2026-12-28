@@ -46,6 +46,8 @@ fieldset{background:var(--card);border:1px solid var(--line);border-radius:10px;
 .gr{display:inline-block;vertical-align:top;width:50%;padding:0 4px 10px}@media(max-width:560px){.gr{width:100%}}
 .gh,.it,.sw{display:flex;gap:8px;align-items:center;padding:4px 6px}.gh{color:#fff;font-weight:700;font-size:13px;border-radius:5px}fieldset input[type=checkbox],fieldset input[type=radio]{min-height:0}
 .fem .it.m{display:none}.pl{display:flex;justify-content:space-between;width:100%;margin-bottom:6px;text-align:left}.pl span{color:var(--mut);font-size:13px}
+.form #ui{max-width:1040px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:start}@media(max-width:820px){.cols{grid-template-columns:1fr}}.cols .bar input{flex:1;min-width:120px}
+.sd,.fam{display:none}.stb:has(.st:checked) .sd{display:block;padding:4px 0 8px}fieldset:has(.head:checked) .fam{display:block}
 @media print{
 @page{size:A4;margin:5mm}
 body{background:#fff;color:#000;padding:0;margin:0;font-size:12.5px}#ui,.toast{display:none!important}
@@ -74,7 +76,7 @@ AB=["JAN.","FEB.","MARTS","APR.","MAY","JONA","JOL.","AOG.","SEPT.","OKT.","NOV.
 var S=(function(){try{var s=JSON.parse(localStorage.getItem(K));if(s&&s.w){s.x=s.x||{};return s}}catch(e){}
  var p=[];try{var o=JSON.parse(localStorage.getItem("anjara-v1"));if(o&&o.p)p=o.p.filter(function(x){return x.g!="A"}).map(function(x){return x.n})}catch(e){}
  return {p:p,w:[],c:"",x:{},gd:{}}})(),UN=[],RD=[],V="p",now=new Date(),MO=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
-function nz(){["st","ab","hp","nm"].forEach(function(k){if(!S[k])S[k]={}});if(!S.x)S.x={};if(!S.gd)S.gd={};if(!S.tel)S.tel={};S.w.forEach(function(w){if(!w.k)w.k={t:"",m:4,w:""};if(!w.f)w.f=[{t:"",m:3,w:""},{t:"",m:3,w:""},{t:"",m:4,w:""}]})}nz();
+function nz(){["st","ab","hp","nm","ex"].forEach(function(k){if(!S[k])S[k]={}});if(!S.x)S.x={};if(!S.gd)S.gd={};if(!S.tel)S.tel={};S.w.forEach(function(w){if(!w.k)w.k={t:"",m:4,w:""};if(!w.f)w.f=[{t:"",m:3,w:""},{t:"",m:3,w:""},{t:"",m:4,w:""}]})}nz();
 function kn(k){return k.charAt(0)=="f"?"f":k}
 function cm(n,k,w){if(k=="r")return 0;var mo=w.d.slice(0,7),c=0,kk=kn(k);S.w.forEach(function(x){if(x.z||x.d.slice(0,7)!=mo)return;sl(x).forEach(function(q){if(kn(q[0])==kk&&q[1][q[2]]==n)c++})});return c}
 function gx(n){return S.gd&&S.gd[n]=="F"?"F":"M"}
@@ -84,34 +86,50 @@ function ok(n,k,it){if(k=="f"||k=="fo"){var y=typ(it);if(y&&((y=="t_lh"&&gx(n)==
 var KL=[["a","Lahateny 10 min"],["g","Vatosoa ara-panahy"],["k","Famakiana Baiboly"],["f","Fampiofanana"],["l","Fiainantsika"],["b","Fianarana Baiboly"],["r","Mpamaky fehitsoratra"],["v","Vavaka"],["ch","Mpitari-draharaha"]];
 var PF=null,ST={b:"Mpitory vita batisa",u:"Mpitory tsy vita batisa",s:"Mpianatra fivoriana andavanandro"};
 var GR=[["Fivoriana andavanandro","#5b73c4",["ch","v"]],["Harena avy ao amin’ny Tenin’Andriamanitra","#3d7f8a",["a","g","k"]],["Fampiofanana amin’ny fanompoana","#b98213",["t_conv","t_mi","t_rm","t_rp","t_hz","t_lh","hp"]],["Ny fiainantsika kristianina","#b72c23",["l","b","r"]]];
-function aw(w){var e=iso(new Date(dt(w.d).getTime()+6*864e5));return (w.u||[]).concat(S.p.filter(function(n){return (S.ab[n]||[]).some(function(a){return a[0]<=e&&a[1]>=w.d})}))}
+function aw(w){var e=iso(new Date(dt(w.d).getTime()+6*864e5));return (w.u||[]).concat(S.p.filter(function(n){var e=S.ex[n]||{};return e.off||e.arch||(S.ab[n]||[]).some(function(a){return a[0]<=e&&a[1]>=w.d})}))}
 function abr(a){a=a||["",""];return '<div class="bar ab"><input type="date" aria-label="Manomboka" value="'+a[0]+'"><span>hatramin’ny</span><input type="date" aria-label="Hatramin’ny" value="'+a[1]+'"><button class="x" data-a="abx" aria-label="Fafao">✕</button></div>'}
-function peopleH(){if(PF===null){var h='<h3>Olona ('+S.p.length+')</h3><div class="bar"><button class="p" data-a="pnew">＋ Hanampy olona</button></div>';
-  S.p.forEach(function(n,i){h+='<button class="pl" data-a="pedit" data-i="'+i+'"><b>'+esc(n)+'</b><span>'+(ST[S.st[n]]||(gx(n)=="F"?"Vavy":"Lahy"))+'</span></button>'});
+function fs(t,b){return '<fieldset><legend>'+t+'</legend>'+b+'</fieldset>'}
+function inp(id,ph,v,ty){return '<input id="'+id+'" type="'+(ty||"text")+'" placeholder="'+ph+'" aria-label="'+ph+'" value="'+esc(v||"")+'">'}
+function chk(c,v,lb,on,dis){return '<label class="it'+(c.indexOf(" m")>0?" m":"")+'"><input type="checkbox" class="'+c.split(" ")[0]+'" value="'+v+'"'+(on?" checked":"")+(dis?" disabled":"")+'> '+lb+'</label>'}
+function grp(t,col,body){return '<div class="gr"><label class="gh" style="background:'+col+'"><input type="checkbox" class="all"> '+t+'</label>'+body+'</div>'}
+function age(d){if(!d)return 0;var b=dt(d),n=new Date(),a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return Math.max(a,0)}
+function emr(a){a=a||["",""];return '<div class="bar em"><input placeholder="Anarana" value="'+esc(a[0])+'"><input type="tel" placeholder="Nomerao" value="'+esc(a[1])+'"><button class="x" data-a="abx">✕</button></div>'}
+function peopleH(){document.body.classList.toggle("form",PF!==null);
+ if(PF===null){var h='<h3>Olona ('+S.p.length+')</h3><div class="bar"><button class="p" data-a="pnew">＋ Hanampy olona</button></div>';
+  S.p.forEach(function(n,i){var e=S.ex[n]||{};h+='<button class="pl" data-a="pedit" data-i="'+i+'"><b>'+esc(n)+'</b><span>'+(e.arch?"Nampirimina":e.off?"Tsy mitory intsony":ST[S.st[n]]||(gx(n)=="F"?"Vavy":"Lahy"))+'</span></button>'});
   return h+'<details class="gd"><summary>Hampiditra anarana maromaro</summary><div class="gb"><select id="pg"><option value="M">Lahy</option><option value="F">Vavy</option></select> <textarea id="pn" placeholder="Anarana iray isaky ny andalana"></textarea><button data-a="np">Ampio</button></div></details>'}
- var n=S.p[PF],nm=n?(S.nm[n]||["",n]):["",""],g=n?gx(n):"M";
- var h='<div class="bar"><button data-a="pback">‹ Hiverina</button><h3 style="flex:1">'+(n?"Hanova olona":"Hanampy olona")+'</h3><button class="p" data-a="psave">Hitahiry</button></div>';
- h+='<fieldset><legend>Mombamomba azy</legend><div class="bar"><input id="f1" placeholder="Fanampin’anarana" value="'+esc(nm[0])+'"><input id="f2" placeholder="Anarana" value="'+esc(nm[1])+'"></div><div class="bar"><label><input type="radio" name="sx" value="M"'+(g=="M"?" checked":"")+'> Lahy</label><label><input type="radio" name="sx" value="F"'+(g=="F"?" checked":"")+'> Vavy</label></div><input id="ftel" type="tel" placeholder="Telefaonina (tsy voatery)" value="'+esc(n&&S.tel[n]||"")+'"></fieldset>';
- h+='<fieldset><legend>Lafiny ara-panahy</legend>'+Object.keys(ST).map(function(k){return '<label class="sw"><input type="radio" name="st" value="'+k+'"'+(n&&S.st[n]==k?" checked":"")+'> '+ST[k]+'</label>'}).join("")+'</fieldset>';
- h+='<fieldset><legend>Anjara</legend>'+GR.map(function(q){return '<div class="gr"><label class="gh" style="background:'+q[1]+'"><input type="checkbox" class="all"> '+q[0]+'</label>'+q[2].map(function(k){
-   var tk=k.slice(0,2)=="t_",lb=k=="hp"?"Mpanampy ihany":(tk?TY:KL).filter(function(x){return x[0]==k})[0][1],ex=(n&&S.x[n])||[],on=n?(k=="hp"?!!S.hp[n]:ex.indexOf(k)<0&&!(tk&&ex.indexOf("f")>=0)):false;
-   return '<label class="it'+(k=="hp"||(k.slice(0,2)=="t_"&&k!="t_lh")?"":" m")+'"><input type="checkbox" class="el" value="'+k+'"'+(on?" checked":"")+'> '+lb+'</label>'}).join("")+'</div>'}).join("")+'</fieldset>';
- h+='<fieldset><legend>Andro tsy maha eo</legend><div id="abs">'+((n&&S.ab[n])||[]).map(abr).join("")+'</div><button data-a="abadd">＋ Hanampy</button></fieldset>';
- h+='<div class="bar"><button class="p" data-a="psave">Hitahiry</button>'+(n?'<button class="x" data-a="dpp" data-i="'+PF+'">Hamafa</button>':'')+'</div>';return h}
-function ren(o,v){S.w.forEach(function(w){sl(w).forEach(function(q){if(q[1][q[2]]==o)q[1][q[2]]=v});if(w.u)w.u=w.u.map(function(n){return n==o?v:n})})}
+ var n=S.p[PF],e=n&&S.ex[n]||{},nm=n?(S.nm[n]||["",n]):["",""],g=n?gx(n):"M",ex=n&&S.x[n]||[],we=e.we||[];
+ var A=fs("Mombamomba azy",chk("off","1","Tsy mitory intsony",e.off)+'<div class="bar">'+inp("f1","Fanampin’anarana",nm[0])+inp("f2","Anarana",nm[1])+'</div><div class="bar"><label><input type="radio" name="sx" value="M"'+(g=="M"?" checked":"")+'> Lahy</label><label><input type="radio" name="sx" value="F"'+(g=="F"?" checked":"")+'> Vavy</label></div><div class="bar"><label>Daty nahaterahana '+inp("bd","Daty nahaterahana",e.bd,"date")+'</label><b id="age">Taona: '+age(e.bd)+'</b></div><div class="bar">'+inp("mail","Adiresy email",e.mail,"email")+inp("ftel","Telefaonina",n&&S.tel[n],"tel")+'</div>'+inp("adr","Adiresy",e.adr));
+ var sp=chk("arch","1","Nampirimina",e.arch)+Object.keys(ST).map(function(k){var v=(e.st||{})[k],on=!!v||(n&&S.st[n]==k);return '<div class="stb"><label class="it"><input type="checkbox" class="st" role="switch" value="'+k+'"'+(on?" checked":"")+'> <b>'+ST[k]+'</b></label><div class="sd"><div class="per">'+(v&&v.length?v:[["",""]]).map(abr).join("")+'</div><button data-a="peradd">＋ Hanampy</button></div></div>'}).join("")+inp("grp","Antokom-pitory",e.grp);
+ var fam=chk("head","1","Loham-pianakaviana",e.head)+'<div class="fam">'+S.p.filter(function(x){return x!=n}).map(function(x){return chk("mb",esc(x),esc(x),(e.fam||[]).indexOf(x)>=0)}).join("")+'</div>';
+ var it=function(k){var tk=k.slice(0,2)=="t_",lb=k=="hp"?"Mpanampy ihany":(tk?TY:KL).filter(function(x){return x[0]==k})[0][1],on=n?(k=="hp"?!!S.hp[n]:ex.indexOf(k)<0&&!(tk&&ex.indexOf("f")>=0)):false;return chk(k=="hp"||(tk&&k!="t_lh")?"el":"el m",k,lb,on)};
+ var w=function(a){return a.map(function(q){return chk("el2 m",q[0],q[1],we.indexOf(q[0])>=0)}).join("")};
+ var an=GR.map(function(q,i){return grp(q[0],q[1],q[2].map(it).join("")+(i==0?w([["adv","Mpanome Torohevitra Faharoa"]]):""))}).join("")
+  +grp("Fivoriana faran’ny herinandro","#47835a",w([["wch","Mpitari-draharaha"],["wpr","Vavaka"],["wsp","Mpandahateny"],["wsy","Mpandahateny (Lahateny mifampitohy, tapany 1)"],["wtc","Fianarana Tilikambo – Mpitarika"],["wtr","Fianarana Tilikambo – Mpamaky"]]))
+  +grp("Fanompoana","#8b7bab",w([["hrs","Hirakitra ny ora omena"]]));
+ var B=fs("Anjara",an)+fs("Andro tsy maha eo",'<p class="hint">Ampiasaina rehefa mizara anjara ireo daty ireo.</p><div id="abs">'+((n&&S.ab[n])||[]).map(abr).join("")+'</div><button data-a="abadd">＋ Hanampy</button>')
+  +fs("Nomerao azo antsoina",'<div id="ems">'+(e.em||[]).map(emr).join("")+'</div><button data-a="emadd">＋ Hanampy</button>');
+ return '<div class="bar"><button data-a="pback">‹</button><h3 style="flex:1">'+(n?"Hanova olona":"Hanampy olona")+'</h3><button class="p" data-a="psave">Hitahiry</button></div><div class="cols"><div>'+A+fs("Lafiny Ara-panahy",sp)+fs("Fianakaviana",fam)+'</div><div>'+B+'</div></div>'+(n?'<button class="x" data-a="dpp" data-i="'+PF+'">Hamafa ity olona ity</button>':'')}
+function ren(o,v){Object.keys(S.ex).forEach(function(n){var f=S.ex[n].fam;if(f)S.ex[n].fam=f.map(function(x){return x==o?v:x})});S.w.forEach(function(w){sl(w).forEach(function(q){if(q[1][q[2]]==o)q[1][q[2]]=v});if(w.u)w.u=w.u.map(function(n){return n==o?v:n})})}
 function psave(){var f1=document.getElementById("f1").value.trim(),f2=document.getElementById("f2").value.trim(),v=(f1+" "+f2).trim(),o=S.p[PF];
  if(!v){toast("Soraty aloha ny anarana.");return}
  if(S.p.some(function(x,i){return i!==PF&&x.toLowerCase()==v.toLowerCase()})){toast("Efa misy io anarana io.");return}
- var g=document.querySelector("[name=sx]:checked").value,st=document.querySelector("[name=st]:checked"),tel=document.getElementById("ftel").value.trim(),ex=[],hp=false,ab=[];
+ var g=document.querySelector("[name=sx]:checked").value,q=function(c){return document.querySelector(c)},all=function(c){return Array.from(document.querySelectorAll(c))},val=function(id){return document.getElementById(id).value.trim()};
+ var E={off:q(".off").checked,arch:q(".arch").checked,head:q(".head").checked,bd:val("bd"),mail:val("mail"),adr:val("adr"),grp:val("grp"),st:{},fam:[],we:all(".el2:checked").map(function(c){return c.value}),em:[]},st=null;
+ all(".st:checked").forEach(function(c){st=st||{value:c.value};E.st[c.value]=all(".stb").filter(function(b){return b.querySelector(".st")==c})[0].querySelectorAll(".ab").length?Array.from(c.closest(".stb").querySelectorAll(".ab")).map(function(r){var d=r.querySelectorAll("input");return [d[0].value,d[1].value]}):[]});
+ if(E.head)E.fam=all(".mb:checked").map(function(c){return c.value});
+ all(".em").forEach(function(r){var d=r.querySelectorAll("input");if(d[0].value||d[1].value)E.em.push([d[0].value.trim(),d[1].value.trim()])});
+ var tel=document.getElementById("ftel").value.trim(),ex=[],hp=false,ab=[];
  document.querySelectorAll(".el").forEach(function(c){if(c.value=="hp")hp=c.checked;else if(!c.checked)ex.push(c.value)});
- document.querySelectorAll(".ab").forEach(function(r){var d=r.querySelectorAll("input");if(d[0].value)ab.push([d[0].value,d[1].value||d[0].value])});
+ document.querySelectorAll("#abs .ab").forEach(function(r){var d=r.querySelectorAll("input");if(d[0].value)ab.push([d[0].value,d[1].value||d[0].value])});
  if(TY.every(function(q){return ex.indexOf(q[0])>=0}))ex.push("f");
- snap();if(o&&o!==v){ren(o,v);["x","gd","tel","st","ab","hp","nm"].forEach(function(k){delete S[k][o]})}
+ snap();if(o&&o!==v){ren(o,v);["x","gd","tel","st","ab","hp","nm","ex"].forEach(function(k){delete S[k][o]})}
  if(o)S.p[PF]=v;else S.p.push(v);S.p.sort(function(a,b){return a.localeCompare(b)});
  function put(k,val){if(val)S[k][v]=val;else delete S[k][v]}
- put("gd",g=="F"?"F":0);put("x",ex.length?ex:0);put("tel",tel);put("st",st&&st.value);put("ab",ab.length?ab:0);put("hp",hp);put("nm",[f1,f2]);
+ put("gd",g=="F"?"F":0);put("x",ex.length?ex:0);put("tel",tel);put("st",st&&st.value);put("ab",ab.length?ab:0);put("hp",hp);put("nm",[f1,f2]);S.ex[v]=E;
  PF=null;save();render();toast("Voatahiry.")}
-document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("all"))t.closest(".gr").querySelectorAll(".el").forEach(function(c){if(c.offsetParent)c.checked=t.checked});
+document.addEventListener("input",function(e){if(e.target.id=="bd")document.getElementById("age").textContent="Taona: "+age(e.target.value)});
+document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("all"))t.closest(".gr").querySelectorAll(".el,.el2:not(:disabled)").forEach(function(c){if(c.offsetParent)c.checked=t.checked});
  if(t.name=="sx")document.body.classList.toggle("fem",t.value=="F")});
 var KEY=null,SALT=null,LOCKED=false,CH=Promise.resolve();
 function b64(a){var s="";new Uint8Array(a).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
@@ -391,7 +409,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
  else if(a=="cp")cp();else if(a=="ex")exp();
  else if(a=="zz"){snap();S.w[i].z=!S.w[i].z;save();render()}
  else if(a=="du"){snap();S.w[i].u.splice(j,1);save();render()}
- else if(a=="tab"){PF=null;V=b.dataset.v;render()}
+ else if(a=="tab"){PF=null;document.body.classList.remove("form");V=b.dataset.v;render()}
  else if(a=="imp"){IMP=true;render();var e2=document.getElementById("ip");if(e2)e2.focus()}
  else if(a=="impx"){IMP=false;render()}
  else if(a=="ct"){ct(S.w[i],j,b.dataset.p,b.dataset.c)}
@@ -414,9 +432,11 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-a]")
  else if(a=="psave")psave();
  else if(a=="abadd")document.getElementById("abs").insertAdjacentHTML("beforeend",abr());
  else if(a=="abx")b.parentNode.remove();
+ else if(a=="peradd")b.previousElementSibling.insertAdjacentHTML("beforeend",abr());
+ else if(a=="emadd")document.getElementById("ems").insertAdjacentHTML("beforeend",emr());
  else if(a=="np"){var l=document.getElementById("pn").value.split(/[\n,;]+/).map(function(x){return x.trim()}).filter(Boolean);if(!l.length)return;snap();
   var g0=document.getElementById("pg").value;l.forEach(function(n){if(!S.p.some(function(x){return x.toLowerCase()==n.toLowerCase()})){S.p.push(n);if(g0=="F")S.gd[n]="F"}});S.p.sort(function(a,b){return a.localeCompare(b)});save();render()}
- else if(a=="dpp"){snap();delete S.x[S.p[i]];delete S.gd[S.p[i]];delete S.tel[S.p[i]];["st","ab","hp","nm"].forEach(function(k){delete S[k][S.p[i]]});S.p.splice(i,1);PF=null;save();render();toast("Voafafa ny olona.","↶ Hanafoana",undo)}
+ else if(a=="dpp"){snap();delete S.x[S.p[i]];delete S.gd[S.p[i]];delete S.tel[S.p[i]];["st","ab","hp","nm","ex"].forEach(function(k){delete S[k][S.p[i]]});S.p.splice(i,1);PF=null;save();render();toast("Voafafa ny olona.","↶ Hanafoana",undo)}
 });
 document.addEventListener("input",function(e){if(e.target.id=="ip")IT=e.target.value;else if(e.target.id=="iu")lss("fv-link",e.target.value);else if(e.target.id=="wu")lss("fv-worker",e.target.value)});
 document.addEventListener("change",function(e){var t=e.target,f=t.dataset.f;if(!f)return;var i=+t.dataset.i,v=t.value;
