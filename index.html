@@ -110,8 +110,20 @@ function psave(){var f1=document.getElementById("f1").value.trim(),f2=document.g
  PF=null;save();render();toast("Voatahiry.")}
 document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("all"))t.closest(".gr").querySelectorAll(".el").forEach(function(c){if(c.offsetParent)c.checked=t.checked});
  if(t.name=="sx")document.body.classList.toggle("fem",t.value=="F")});
+var KEY=null,SALT=null,LOCKED=false,CH=Promise.resolve();
+function b64(a){var s="";new Uint8Array(a).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}
+function u8(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+function mkKey(p,salt){return crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]).then(function(m){return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:600000,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+function enc(t,key,salt){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,new TextEncoder().encode(t)).then(function(c){return JSON.stringify({enc:1,s:b64(salt),i:b64(iv),d:b64(c)})})}
+function dec(o,key){return crypto.subtle.decrypt({name:"AES-GCM",iv:u8(o.i)},key,u8(o.d)).then(function(b){return new TextDecoder().decode(b)})}
+function stored(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function lockV(){document.getElementById("out").innerHTML="";document.getElementById("ui").innerHTML='<div class="bar" style="margin-top:40px"><h3 style="flex:1 1 100%">Voahidy ny angona</h3><input type="password" id="pw" placeholder="Mot de passe" style="flex:1"><button class="p" data-a="unlock">Sokafy</button></div>'}
+function unlock(){var o=stored(),p=document.getElementById("pw").value,salt=u8(o.s),k;mkKey(p,salt).then(function(x){k=x;return dec(o,k)}).then(function(t){S=JSON.parse(t);KEY=k;SALT=salt;LOCKED=false;nz();render()}).catch(function(){toast("Diso ny mot de passe.")})}
+function lockH(){return '<h3>Fiarovana</h3><p class="hint">'+(KEY?'Voa-encrypt ny angona.':'Mbola tsy voa-encrypt ny angona.')+' <b>Raha hadinonao ny mot de passe dia tsy ho azo vakina intsony ny angona.</b></p><div class="bar"><input type="password" id="p1" placeholder="Mot de passe vaovao (8 farafahakeliny)"><input type="password" id="p2" placeholder="Avereno"><button class="p" data-a="setpw">Tahirizo</button>'+(KEY?'<button data-a="lock">Hidio izao</button>':'')+'</div>'}
+function setpw(){var p=document.getElementById("p1").value;if(p.length<8){toast("8 litera farafahakeliny.");return}if(p!==document.getElementById("p2").value){toast("Tsy mitovy ireo mot de passe.");return}
+ var salt=crypto.getRandomValues(new Uint8Array(16));mkKey(p,salt).then(function(k){KEY=k;SALT=salt;save();return CH}).then(function(){try{localStorage.removeItem("anjara-v1")}catch(e){}render();toast("Voa-encrypt ny angona.")})}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function save(){if(LOCKED)return;var j=JSON.stringify(S),k=KEY,l=SALT,fail=function(){toast("Tsy voatahiry ny angona.")};if(!k){try{localStorage.setItem(K,j)}catch(e){fail()}return}CH=CH.then(function(){return enc(j,k,l)}).then(function(v){localStorage.setItem(K,v)}).catch(fail)}
 function snap(){UN.push(JSON.stringify(S));if(UN.length>30)UN.shift();RD=[]}
 function undo(){var u=UN.pop();if(!u)return;RD.push(JSON.stringify(S));if(RD.length>30)RD.shift();S=JSON.parse(u);nz();save();render();toast("Naverina ny teo aloha.","↷ Hamerina",redo)}
 function redo(){var u=RD.pop();if(!u)return;UN.push(JSON.stringify(S));S=JSON.parse(u);nz();save();render();toast("Naverina ny nofoanana.","↶ Hanafoana",undo)}
@@ -334,7 +346,7 @@ function guide(){
 <li><b>Tsy voafeno ny Taridalana:</b> jereo raha tafiditra ny andalana misy daty, ary raha misy laharana (1., 2. …) sy minitra (ohatra “10 min.”) ny anjara.</li>
 <li><b>Fahadisoana:</b> tsindrio ny <b>↶ Hanafoana</b>; raha be loatra ny nofoanana, tsindrio ny <b>↷ Hamerina</b>. Mandeha izy raha tsy mbola nakatona ny app.</li>
 <li><b>Ovay ny volana:</b> ampiasao ny boaty volana eo ambony ny lisitra (Fandaharana na Famintinana).</li></ul>`)}
-function render(){
+function render(){if(LOCKED){lockV();return}
  var h='<div class="top"><h1>Fivoriana Andavanandro<small>FANDAHARAM-PIVORIANA</small></h1><button data-a="undo" '+(UN.length?'':'disabled')+'>↶ Hanafoana</button><button data-a="redo" '+(RD.length?'':'disabled')+'>↷ Hamerina</button><button data-a="pr">🖨 Atonta</button></div>'+
  '<div class="bar"><input data-f="ch" placeholder="⛪ Anaran’ny fiangonana (hiseho eo an-tampon’ny pejy rehetra rehefa atonta)" value="'+esc(S.c)+'" style="flex:1" aria-label="Anaran’ny fiangonana"></div>'+
  '<div class="tabs"><button data-a="tab" data-v="p" class="'+(V=="p"?'on':'')+'">Fandaharana</button><button data-a="tab" data-v="o" class="'+(V=="o"?'on':'')+'">Olona sy fandrindrana</button><button data-a="tab" data-v="s" class="'+(V=="s"?'on':'')+'">Famintinana</button><button data-a="tab" data-v="t" class="'+(V=="t"?'on':'')+'">📚 Taridalana</button><button data-a="tab" data-v="g" class="'+(V=="g"?'on':'')+'">❓ Toro-lalana</button></div>';
@@ -345,7 +357,7 @@ function render(){
   if(!any)h+='<p class="hint">Mbola tsy misy herinandro amin’ity volana ity. Tsindrio ny <b>⚡ Mamorona ny volana</b>, dia fenoy ny anarana na tsindrio ny <b>⚙ Zarao ho azy</b>. Ampio aloha ny olona ao amin’ny “Olona sy fandrindrana”. <b>Tsy mahay?</b> Tsindrio ny <b>❓ Toro-lalana</b> eo ambony.</p>';
   h+='<div class="bar"><input type="date" id="nd" value="'+MO+'-01"><button data-a="am">＋ Herinandro</button></div>';
  }else if(V=="s"){h+=sumH()}else if(V=="g"){h+=guide()}else if(V=="t"){h+=libH()}else{
-  h+='<h3>Tahiry (backup)</h3><p class="hint">'+(S.bk?'Backup farany: '+S.bk+'.':'Mbola tsy nisy backup.')+' Ampiasao rehefa hanova findainao na hifindra amin’ny olon-kafa.'+(PS===true?' <b>Voaaro amin’ny fanadiovana ho azy ny angona ao amin’ity browser ity.</b>':PS===false?' Tsy nomen’ny browser ny fiarovana ho azy, ka alefaso matetika ny tahiry.':'')+'</p><div class="bar"><button data-a="ex">⬇ Alefaso ny tahiry</button><label class="fl"><input type="file" accept=".json,application/json" data-f="imp" hidden>⬆ Alaina ny tahiry</label></div>';h+=peopleH();
+  h+='<h3>Tahiry (backup)</h3><p class="hint">'+(S.bk?'Backup farany: '+S.bk+'.':'Mbola tsy nisy backup.')+' Ampiasao rehefa hanova findainao na hifindra amin’ny olon-kafa.'+(PS===true?' <b>Voaaro amin’ny fanadiovana ho azy ny angona ao amin’ity browser ity.</b>':PS===false?' Tsy nomen’ny browser ny fiarovana ho azy, ka alefaso matetika ny tahiry.':'')+'</p><div class="bar"><button data-a="ex">⬇ Alefaso ny tahiry</button><label class="fl"><input type="file" accept=".json,application/json" data-f="imp" hidden>⬆ Alaina ny tahiry</label></div>';h+=peopleH();if(PF===null)h+=lockH();
  }
  document.getElementById("ui").innerHTML=h;
  var hd='<header><h1>FIVORIANA ANDAVANANDRO</h1>'+(S.c?'<p>'+esc(S.c)+'</p>':'')+'<span class="mo">'+MG[+MO.slice(5)-1].toUpperCase()+' '+MO.slice(0,4)+'</span></header>',o='';
@@ -361,8 +373,8 @@ function txt(){var o='*FIVORIANA ANDAVANANDRO*\n'+(S.c?S.c+'\n':'')+'*'+MG[+MO.s
 function cp(){if(!S.w.some(inM)){toast("Tsy misy herinandro amin’ity volana ity.");return}var t=txt();
  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Voadika ny lahatsoratra.")}catch(e){toast("Tsy afaka nandika.")}a.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Voadika ny lahatsoratra.")},fb);else fb()}
-function exp(){S.bk=iso(new Date());save();var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fivoriana-"+S.bk+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);render();toast("Voatahiry ny rakitra.")}
-function impf(t){var fl=t.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.p)||!Array.isArray(o.w))throw 0;
+function exp(){S.bk=iso(new Date());save();CH.then(function(){var b=new Blob([KEY?localStorage.getItem(K):JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fivoriana-"+S.bk+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);render();toast("Voatahiry ny rakitra.")})}
+function impf(t){var fl=t.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(o&&o.enc){if(confirm("Hosoloana ny angona rehetra ao amin’ity findainao ity ve?")){localStorage.setItem(K,rd.result);location.reload()}return}if(!o||!Array.isArray(o.p)||!Array.isArray(o.w))throw 0;
   if(!confirm("Hosoloana ny angona rehetra ao amin’ity findainao ity ve?"))return;snap();o.x=o.x||{};o.c=o.c||"";S=o;nz();save();render();toast("Voaray ny tahiry.","↶ Hanafoana",undo)}catch(e){toast("Tsy rakitra mety io.")}};rd.readAsText(fl);t.value=""}
 function sumH(){var ws=S.w.filter(function(w){return inM(w)&&!w.z}),c={},C=[["a","10 min"],["g","Vatosoa"],["k","Famakiana"],["f","Fampiof."],["l","Fiainantsika"],["b","Baiboly"],["r","Mpamaky"],["v","Vavaka"],["ch","Mpitari-d."]];
  ws.forEach(function(w){sl(w).forEach(function(s){var v=s[1][s[2]];if(!v)return;var q=c[v]=c[v]||{t:0},kk=s[0].charAt(0)=="f"?"f":s[0];q[kk]=(q[kk]||0)+1;q.t++})});
@@ -372,7 +384,7 @@ function sumH(){var ws=S.w.filter(function(w){return inM(w)&&!w.z}),c={},C=[["a"
  return h+'</table></div>'}
 function setp(o,k,v){var a=k.split(".");for(var i=0;i<a.length-1;i++)o=o[a[i]];var l=a[a.length-1];o[l]=(l=="m")?(parseInt(v,10)||0):v}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,i=+b.dataset.i,j=+b.dataset.j;
- if(a=="undo")undo();else if(a=="redo")redo();else if(a=="pr")window.print();
+ if(a=="unlock"){unlock();return}if(LOCKED)return;if(a=="setpw")setpw();else if(a=="lock")CH.then(function(){location.reload()});else if(a=="undo")undo();else if(a=="redo")redo();else if(a=="pr")window.print();
  else if(a=="cp")cp();else if(a=="ex")exp();
  else if(a=="zz"){snap();S.w[i].z=!S.w[i].z;save();render()}
  else if(a=="du"){snap();S.w[i].u.splice(j,1);save();render()}
@@ -419,6 +431,7 @@ document.addEventListener("change",function(e){var t=e.target,f=t.dataset.f;if(!
  else if(f=="tel"){var nt=S.p[i];v=v.trim();if(v)S.tel[nt]=v;else delete S.tel[nt]}
  else if(f=="pn"){var old=S.p[i];v=v.trim();if(!v){render();return}S.w.forEach(function(w){sl(w).forEach(function(s){if(s[1][s[2]]==old)s[1][s[2]]=v});if(w.u)w.u=w.u.map(function(n){return n==old?v:n})});if(S.x[old]){S.x[v]=S.x[old];delete S.x[old]}if(S.gd[old]){S.gd[v]=S.gd[old];delete S.gd[old]}if(S.tel[old]){S.tel[v]=S.tel[old];delete S.tel[old]}S.p[i]=v}
  save();render()});
+if((stored()||{}).enc)LOCKED=true;
 render();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(function(r){PS=r;if(V=="o")render()},function(){})}catch(e){}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
