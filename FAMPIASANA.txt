@@ -11,3 +11,15 @@ Raha ovaina ny kinova, ovay ny V ao amin'ny sw.js.
 9. Ao anatin'ny volana iray dia tsy mahazo anjara mitovy indroa ny olona iray (afa-tsy ny Mpamaky fehitsoratra). Ny lisitra tsy mampiseho ny efa nahazo, ary ny "Zarao ho azy" dia mihaja izany ihany koa. Raha tsy ampy olona dia avela foana ny anjara.
 10. Raha mihoatra ny 30 andro ny backup farany (na tsy mbola nisy), dia misy fampatsiahivana ambony. Mangataka fiarovana amin'ny fanadiovana ho azy ny browser ny app ihany koa.
 11. Ao amin'ny app: tab "❓ Toro-lalana" dia manazava ny fampiasana rehetra ho an'ny olon-kafa.
+
+Fanontana
+- Tsindrio Haka, fidio ny herinandro na volana, dia fidio ny haben’ny soratra.
+- Safidio Lehibe raha tianao pejy iray isaky ny herinandro.
+- Ao amin’ny S-140, Mpitari-draharaha no miseho alohan’ny Vavaka fanokafana.
+
+Hira avy amin’ny Taridalana
+- Apetaho na alao ny lahatsoratry ny Taridalana.
+- Rehefa misy andalana misaraka toy ny Hira 12, Hira 45 na Hira 88, dia ampidirina ho azy amin’ireo toerana hira fanombohana, antenatenany ary famaranana.
+- Raha tsy voasoratra misaraka amin’ny endrika Hira + laharana ilay izy, dia fenoy tanana ireo saha hira.
+
+Fanamarihana momba ny hira: rehefa mampiditra Taridalana, dia tadiavina ao amin’ny lohateny ny laharan-kira. Mahazaka “Hira 1 sy Vavaka”, “Hira 44”, ary “Teny Famaranana | Hira 33 sy Vavaka”.

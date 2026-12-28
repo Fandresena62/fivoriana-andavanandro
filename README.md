@@ -11,3 +11,9 @@ App tsotra (HTML + JavaScript, tsy misy build) ho an'ny fandaharana fivoriana an
 
 ## Fametrahana amin'ny Vercel
 Framework Preset: **Other** · Build Command: *(foana)* · Output Directory: *(foana)* · Root Directory: `./`
+
+## Fanatsarana amin’ity kinova ity
+- Nohatsaraina ny endriky ny fanontana: A4, sisiny mifandanja, soratra lehibe kokoa ary safidy herinandro iray isaky ny pejy.
+- Mpitari-draharaha no miseho alohan’ny vavaka fanokafana amin’ny takelaka S-140.
+- Rehefa mampiditra Taridalana amin’ny lahatsoratra misy andalana misaraka toy ny "Hira 12", dia alaina ho azy ny hira telo voalohany hita isaky ny herinandro.
+- Ny fakana hira dia mahazaka lohateny toy ny “Hira 1 sy Vavaka”, “Hira 44”, ary “Teny Famaranana | Hira 33 sy Vavaka”.
