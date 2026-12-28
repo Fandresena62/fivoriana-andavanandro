@@ -1,5 +1,5 @@
 // Ovay ity laharana ity isaky ny manova ny app (ohatra "v16") mba hohavaozina ny findainao.
-var V = "v59";
+var V = "v61";
 var CACHE = "fivoriana-" + V;
 var FILES = [
   "./",
