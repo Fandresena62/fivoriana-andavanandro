@@ -162,58 +162,60 @@ function sharePDF(w){
  h+=row(song(w.so&&w.so[0]),5,"",[["Vavaka",w.vo]],"sp-song");h+=row("Teny fampidirana",1,"",[["Mpitari-draharaha",w.ch]]);h+='<div class="sp-section">HARENA AVY AO AMIN’NY TENIN’ANDRIAMANITRA</div>';h+=row(escH(w.a.t||"Lahateny"),w.a.m,"",[["Mpandahateny",w.a.w]]);h+=row("Vatosoa ara-panahy",w.g.m,"",[["Rahalahy",w.g.w]]);h+=row("Famakiana Baiboly",w.k.m,w.k.t||w.k.d,[["Mpianatra",w.k.w]]);h+='<div class="sp-section gold">FAMPIOFANANA AMIN’NY FANOMPOANA</div>';
  (w.f||[]).forEach(function(x,i){var chairTalk=/lahateny\s+ataon.{0,2}ny\s+mpitari-draharaha/i.test(x.d||""),isTalk=x.tp=="t_lh"||/lahateny/i.test(x.d||"");h+=row(escH((i+4)+". "+(x.t||"Anjara")+(isTalk?" (Lahateny)":"")),x.m,x.d,[[chairTalk?"Mpitari-draharaha":"Mpianatra",chairTalk?(w.ch||x.w):x.w],["Mpanampy",chairTalk?"":x.h]],"gold")});
  h+='<div class="sp-section red">NY FIAINANTSIKA KRISTIANINA</div>';h+=row(song(w.so&&w.so[1]),5,"",[],"sp-song");(w.l||[]).forEach(function(x,i){h+=row(escH((i+7)+". "+(x.t||"Anjara")),x.m,isLocalNeeds(x)?x.d:"",[["Rahalahy",x.w]],"red")});if(w.cv)h+=row(escH("Lahateny ataon’ny Mpiandraikitra ny Faritra"+(w.ct?": "+w.ct:"")),w.b.m,"",[["Mpiandraikitra ny Faritra",w.cn]],"red");else h+=row("Fianarana Baiboly",w.b.m,"",[["Mpitarika",w.b.w],["Mpamaky fehitsoratra",w.b.r]],"red");if(!w.cv)h+=row("Teny famaranana",3,"",[["Mpitari-draharaha",w.ch]]);h+=row(song(w.so&&w.so[2]),6,"",[["Vavaka",w.v]],"sp-song");
- /* Mamorona PDF amin'ny endrika tabilao misy tsanganana 3. */
+ /* PDF matihanina: tabilao 3 tsanganana, endrika akaiky ny efijery. */
  var box=document.createElement("div");box.innerHTML=h;
- function clean(t){return (t||"").replace(/\s+/g," ").replace(/[♫]/g,"HIRA ").trim()}
+ function clean(t){return (t||"").replace(/\s+/g," ").replace(/[♫]/g,"♫ ").trim()}
  function win(s){var out="";for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c===0x2019||c===0x2018)c=39;else if(c===0x201c||c===0x201d)c=34;else if(c===0x2026)c=46;else if(c===0x2013||c===0x2014)c=45;else if(c>255)c=63;out+=String.fromCharCode(c)}return out}
  function lit(s){return "("+win(s).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)")+")"}
  function wrap(t,n){var a=[],v="";(t||"").split(/\s+/).forEach(function(w){if(!w)return;if((v+" "+w).trim().length>n&&v){a.push(v);v=w}else v+=(v?" ":"")+w});if(v)a.push(v);return a.length?a:[""]}
  var items=[];
  box.querySelectorAll(".sp-section,.sp-row").forEach(function(el){
   if(el.classList.contains("sp-section"))items.push({type:"section",text:clean(el.textContent),kind:el.classList.contains("gold")?"gold":el.classList.contains("red")?"red":"grey"});
-  else {var ass=Array.from(el.querySelectorAll(".sp-ass div")).map(function(a){return clean(a.textContent)}).join("\n");
-   items.push({type:"row",time:clean(el.querySelector(".sp-time")&&el.querySelector(".sp-time").textContent),title:clean(el.querySelector(".sp-title")&&el.querySelector(".sp-title").textContent),detail:clean(el.querySelector(".sp-detail")&&el.querySelector(".sp-detail").textContent),ass:ass,kind:el.classList.contains("gold")?"gold":el.classList.contains("red")?"red":""});
+  else {var ass=Array.from(el.querySelectorAll(".sp-ass div")).map(function(a){return clean(a.textContent)}).filter(Boolean);
+   items.push({type:"row",time:clean(el.querySelector(".sp-time")&&el.querySelector(".sp-time").textContent),title:clean(el.querySelector(".sp-title")&&el.querySelector(".sp-title").textContent),detail:clean(el.querySelector(".sp-detail")&&el.querySelector(".sp-detail").textContent),ass:ass,kind:el.classList.contains("gold")?"gold":el.classList.contains("red")?"red":el.classList.contains("sp-song")?"song":""});
   }
  });
  var pages=[],page=[],y=790;
  function fresh(){page=[];y=790}
- function add(it,ht){if(y-ht<35){pages.push(page);fresh()}page.push(it);y-=ht}
+ function add(it,ht){if(y-ht<38){pages.push(page);fresh()}page.push(it);y-=ht}
  var headLines=[clean(box.querySelector("h1").textContent),clean(box.querySelector(".sp-cong")&&box.querySelector(".sp-cong").textContent),clean(box.querySelector(".sp-date")&&box.querySelector(".sp-date").textContent),clean(box.querySelector(".sp-meta")&&box.querySelector(".sp-meta").textContent)].filter(Boolean);
- var headerHeight=78;
- add({type:"header",lines:headLines},headerHeight);
+ add({type:"header",lines:headLines},94);
  items.forEach(function(it){
-  if(it.type==="section"){add(it,25);return}
-  var a=wrap(it.title,43),b=wrap(it.detail,43),c=wrap(it.ass,31),n=Math.max(a.length,b.length,c.length,1),ht=Math.max(27,n*11+9);
+  if(it.type==="section"){add(it,27);return}
+  var a=wrap(it.title,53),b=wrap(it.detail,58),c=[];
+  it.ass.forEach(function(line){wrap(line,48).forEach(function(q){c.push(q)})});
+  var n=Math.max(a.length+b.length,c.length,1),ht=Math.max(30,n*11+10);
   add({type:"row",time:it.time,a:a,b:b,c:c,kind:it.kind},ht);
  });
  if(page.length)pages.push(page);if(!pages.length)pages=[[]];
  var objs=[],fontId=3+pages.length*2;objs[1]="<< /Type /Catalog /Pages 2 0 R >>";objs[2]="<< /Type /Pages /Kids ["+pages.map(function(_,i){return (3+i*2)+" 0 R"}).join(" ")+"] /Count "+pages.length+" >>";
- function escPdf(s){return lit(s)}
  pages.forEach(function(pg,pi){
   var pid=3+pi*2,cid=pid+1,ops=[],yy=810;
-  function txt(x,y,t,size,bold,color){ops.push((color||"0 0 0 rg")+" BT /"+(bold?"F2":"F1")+" "+size+" Tf "+x+" "+y+" Td "+escPdf(t)+" Tj ET")}
+  function txt(x,y,t,size,bold,color){ops.push((color||"0.12 0.16 0.22 rg")+" BT /"+(bold?"F2":"F1")+" "+size+" Tf "+x+" "+y+" Td "+lit(t)+" Tj ET")}
   function rect(x,y,w,hh,color){ops.push(color+" rg "+x+" "+y+" "+w+" "+hh+" re f")}
-  function line(x1,y1,x2,y2){ops.push("0.78 0.81 0.85 RG 0.5 w "+x1+" "+y1+" m "+x2+" "+y2+" l S")}
+  function line(x1,y1,x2,y2,color,width){ops.push((color||"0.82 0.85 0.89")+" RG "+(width||0.55)+" w "+x1+" "+y1+" m "+x2+" "+y2+" l S")}
   pg.forEach(function(it){
    if(it.type==="header"){
-    txt(30,yy-17,it.lines[0]||"FIVORIANA ANDAVANANDRO",15,true,"0.12 0.23 0.37 rg");
-    if(it.lines[1])txt(30,yy-32,it.lines[1],9,true);
-    if(it.lines[2])txt(30,yy-47,it.lines[2],10,true,"0.12 0.23 0.37 rg");
-    if(it.lines[3])txt(30,yy-62,it.lines[3],9,true);
-    yy-=78;line(30,yy,565,yy);return;
+    rect(30,yy-61,535,61,"0.12 0.23 0.37");
+    txt(44,yy-25,it.lines[0]||"FIVORIANA ANDAVANANDRO",16,true,"1 1 1 rg");
+    if(it.lines[1])txt(44,yy-41,it.lines[1],9,true,"0.91 0.94 0.98 rg");
+    if(it.lines[2])txt(44,yy-55,it.lines[2],9,true,"1 1 1 rg");
+    if(it.lines[3])txt(30,yy-77,it.lines[3],9,true,"0.12 0.23 0.37 rg");
+    line(30,yy-85,565,yy-85,"0.75 0.80 0.86",0.8);yy-=94;return;
    }
    if(it.type==="section"){
     var col=it.kind==="gold"?"0.72 0.49 0.02":it.kind==="red"?"0.71 0.20 0.14":"0.42 0.46 0.49";
-    rect(30,yy-19,535,19,col);txt(38,yy-13,it.text,9,true,"1 1 1 rg");yy-=25;return;
+    rect(30,yy-20,535,20,col);txt(42,yy-14,it.text,9,true,"1 1 1 rg");yy-=27;return;
    }
-   var n=Math.max(it.a.length,it.b.length,it.c.length,1),ht=Math.max(27,n*11+9),top=yy,bottom=yy-ht;
-   rect(30,bottom,535,ht,"0.985 0.988 0.992");
-   line(30,bottom,565,bottom);line(80,bottom,80,top);line(365,bottom,365,top);
-   txt(37,top-16,it.time,8,true,"0.18 0.22 0.27 rg");
+   var n=Math.max(it.a.length+it.b.length,it.c.length,1),ht=Math.max(30,n*11+10),top=yy,bottom=yy-ht;
+   rect(30,bottom,535,ht,it.kind==="song"?"0.96 0.97 0.98":"1 1 1");
+   rect(30,bottom,45,ht,"0.94 0.96 0.98");
+   line(30,bottom,565,bottom,"0.82 0.85 0.89",0.55);line(75,bottom,75,top);line(320,bottom,320,top);
+   txt(36,top-17,it.time,8.5,true,"0.16 0.23 0.31 rg");
    var titleColor=it.kind==="gold"?"0.65 0.40 0.00 rg":it.kind==="red"?"0.68 0.18 0.12 rg":"0.12 0.18 0.25 rg";
-   it.a.forEach(function(t,i){txt(87,top-13-i*11,t,8,i===0,titleColor)});
-   it.b.forEach(function(t,i){txt(87,top-13-(it.a.length+i)*11,t,7,false,"0.35 0.37 0.39 rg")});
-   it.c.forEach(function(t,i){txt(372,top-13-i*11,t,7,i===0,"0.12 0.16 0.21 rg")});
+   it.a.forEach(function(t,i){txt(84,top-14-i*11,t,8.2,i===0,titleColor)});
+   it.b.forEach(function(t,i){txt(84,top-14-(it.a.length+i)*11,t,7.5,false,"0.38 0.41 0.45 rg")});
+   it.c.forEach(function(t,i){var q=t.indexOf(":");if(q>0){txt(328,top-14-i*11,t.slice(0,q+1),7.1,false,"0.43 0.48 0.54 rg");txt(378,top-14-i*11,t.slice(q+1).trim(),7.4,true,"0.13 0.18 0.24 rg")}else txt(328,top-14-i*11,t,7.4,true,"0.13 0.18 0.24 rg")});
    yy=bottom;
   });
   var stream=ops.join("\n");
