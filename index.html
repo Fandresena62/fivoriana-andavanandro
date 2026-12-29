@@ -358,7 +358,7 @@ function pw(w){var R="<small>HERINANDRO</small><b>"+rng(w.d)+"</b>"+((w.so||[]).
 var IMP=false,IT="";
 var MX=[["jan",0],["feb",1],["mar",2],["apr",3],["mey",4],["may",4],["jon",5],["jun",5],["jol",6],["jul",6],["aog",7],["aug",7],["sep",8],["okt",9],["oct",9],["nov",10],["des",11],["dec",11]];
 function mIdx(t){t=t.toLowerCase();if(t.length>10)return -1;for(var i=0;i<MX.length;i++)if(t.indexOf(MX[i][0])==0)return MX[i][1];return -1}
-function pDL(s){if(!s||s.length>50||/min/i.test(s))return null;
+function pDL(s){if(!s||s.length>240||/min/i.test(s))return null;var r=/\b([A-Za-zÀ-ÿ]+)\s+(\d{1,2})\s*[-–—]\s*\d{1,2}\b/i.exec(s);if(r&&mIdx(r[1])>=0)return {d:+r[2],m:mIdx(r[1])};r=/\b(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s*[-–—]\s*(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\b/i.exec(s);if(r&&mIdx(r[2])>=0)return {d:+r[1],m:mIdx(r[2])};r=/\b(\d{1,2})\s*[-–—]\s*\d{1,2}\s+([A-Za-zÀ-ÿ]+)\b/i.exec(s);if(r&&mIdx(r[2])>=0)return {d:+r[1],m:mIdx(r[2])};if(s.length>50)return null;
  var chk=s.replace(/[A-Za-zÀ-ÿ]+/g,function(w){return mIdx(w)>=0?"":w}).replace(/[\d\s\-–—.,]/g,"");if(chk)return null;
  var re=/(\d{1,2})|([A-Za-zÀ-ÿ]+)/g,m,nums=[],mos=[];
  while((m=re.exec(s))){if(m[1])nums.push({v:+m[1],p:m.index});else mos.push({v:mIdx(m[2]),p:m.index})}
@@ -366,6 +366,8 @@ function pDL(s){if(!s||s.length>50||/min/i.test(s))return null;
  var n=nums[0],bf=mos.filter(function(x){return x.p<n.p});
  return {d:n.v,m:(bf.length?bf[0]:mos[0]).v}}
 function parseWB(text,ry,rm){
+ try{var j=JSON.parse(text);if(typeof j=="string")text=j;else if(j&&(typeof j.text=="string"||typeof j.content=="string"||typeof j.body=="string"))text=j.text||j.content||j.body}catch(e){}
+ text=String(text).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<br\s*\/?\s*>/gi,"\n").replace(/<\/(?:p|div|h[1-6]|li|tr|section|article|header|footer)\s*>/gi,"\n").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/&ndash;/gi,"–").replace(/&mdash;/gi,"—").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&#(\d+);/g,function(_,n){return String.fromCharCode(+n)}).replace(/&#x([0-9a-f]+);/gi,function(_,n){return String.fromCharCode(parseInt(n,16))});
  var L=text.replace(/\r/g,"").replace(/\u00a0/g," ").split("\n").map(function(x){return x.trim()}).filter(Boolean);
  var ref=new Date(ry,rm,15).getTime(),W=[],cur=null,sec=0;
  for(var i=0;i<L.length;i++){var s=L[i],dl=pDL(s);
