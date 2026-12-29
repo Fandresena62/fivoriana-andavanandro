@@ -157,7 +157,7 @@ function sharePDF(w){
  var p=(S.hm||"18:00").split(":"),tm=(+p[0])*60+(+p[1]),escH=esc;
  function clock(){var q=tm;return p2(q/60|0)+":"+p2(q%60)}
  function row(title,mins,detail,people,kind){var time=clock();tm+=Math.max(0,+mins||0);var as=(people||[]).filter(function(x){return x[1]}).map(function(x){return '<div><span>'+escH(x[0])+':</span><b>'+escH(x[1])+'</b></div>'}).join("");return '<div class="sp-row '+(kind||"")+'"><span class="sp-time">'+time+'</span><div><div class="sp-title">'+title+(mins&&kind!="sp-song"?' ('+mins+' min.)':' ')+'</div>'+(detail?'<div class="sp-detail">'+escH(detail)+'</div>':'')+'</div><div class="sp-ass">'+as+'</div></div>'}
- function song(n){var q=+n||0;return "♫ "+(q&&HIRA[q-1]?"Hira "+q+". "+escH(HIRA[q-1]):"Hira "+escH(n||"—"))}
+ function song(n){var q=+n||0;return "HIRA "+(q&&HIRA[q-1]?q+". "+escH(HIRA[q-1]):escH(n||"—"))}
  var h='<section class="pg sharepdf"><h1>FIVORIANA ANDAVANANDRO</h1>'+(S.c?'<div class="sp-cong">'+escH(S.c)+'</div>':'')+'<div class="sp-date">'+escH(rng(w.d))+(w.cv?'<span class="visitlabel">FITSIDIHAN&rsquo;NY MPIANDRAIKITRA NY FARITRA</span>':'')+'</div><div class="sp-meta"><b>Mpitari-draharaha: '+escH(w.ch||"—")+'</b></div>';
  h+=row(song(w.so&&w.so[0]),5,"",[["Vavaka",w.vo]],"sp-song");h+=row("Teny fampidirana",1,"",[["Mpitari-draharaha",w.ch]]);h+='<div class="sp-section">HARENA AVY AO AMIN’NY TENIN’ANDRIAMANITRA</div>';h+=row(escH(w.a.t||"Lahateny"),w.a.m,"",[["Mpandahateny",w.a.w]]);h+=row("Vatosoa ara-panahy",w.g.m,"",[["Rahalahy",w.g.w]]);h+=row("Famakiana Baiboly",w.k.m,w.k.t||w.k.d,[["Mpianatra",w.k.w]]);h+='<div class="sp-section gold">FAMPIOFANANA AMIN’NY FANOMPOANA</div>';
  (w.f||[]).forEach(function(x,i){var chairTalk=/lahateny\s+ataon.{0,2}ny\s+mpitari-draharaha/i.test(x.d||""),isTalk=x.tp=="t_lh"||/lahateny/i.test(x.d||"");h+=row(escH((i+4)+". "+(x.t||"Anjara")+(isTalk?" (Lahateny)":"")),x.m,x.d,[[chairTalk?"Mpitari-draharaha":"Mpianatra",chairTalk?(w.ch||x.w):x.w],["Mpanampy",chairTalk?"":x.h]],"gold")});
@@ -183,7 +183,7 @@ function sharePDF(w){
  items.forEach(function(it){
   if(it.type==="section"){add(it,27);return}
   var a=wrap(it.title,53),b=wrap(it.detail,58),c=[],rightHeight=0;
-  it.ass.forEach(function(person){var names=wrap(person.name||"—",34);c.push({role:person.role||"",names:names});rightHeight+=8+names.length*9+2});
+  it.ass.forEach(function(person){var names=wrap(person.name||"—",48);c.push({role:person.role||"",names:names});rightHeight+=8+names.length*9.5+2});
   var leftHeight=(a.length+b.length)*11+10,ht=Math.max(30,leftHeight,rightHeight+8);
   add({type:"row",time:it.time,a:a,b:b,c:c,kind:it.kind},ht);
  });
@@ -196,7 +196,7 @@ function sharePDF(w){
   function line(x1,y1,x2,y2,color,width){ops.push((color||"0.82 0.85 0.89")+" RG "+(width||0.55)+" w "+x1+" "+y1+" m "+x2+" "+y2+" l S")}
   pg.forEach(function(it){
    if(it.type==="header"){
-    rect(30,yy-61,535,61,"0.12 0.23 0.37");
+    rect(30,yy-61,535,61,"0.12 0.23 0.37");rect(30,yy-61,5,61,"0.72 0.49 0.02");
     txt(44,yy-25,it.lines[0]||"FIVORIANA ANDAVANANDRO",16,true,"1 1 1 rg");
     if(it.lines[1])txt(44,yy-41,it.lines[1],9,true,"0.91 0.94 0.98 rg");
     if(it.lines[2])txt(44,yy-55,it.lines[2],9,true,"1 1 1 rg");
@@ -207,7 +207,7 @@ function sharePDF(w){
     var col=it.kind==="gold"?"0.72 0.49 0.02":it.kind==="red"?"0.71 0.20 0.14":"0.42 0.46 0.49";
     rect(30,yy-20,535,20,col);txt(42,yy-14,it.text,9,true,"1 1 1 rg");yy-=27;return;
    }
-   var leftLines=it.a.length+it.b.length,rightLines=it.c.reduce(function(sum,p){return sum+1+p.names.length},0),ht=Math.max(30,leftLines*11+10,rightLines*9+it.c.length*2+8),top=yy,bottom=yy-ht;
+   var leftLines=it.a.length+it.b.length,rightLines=it.c.reduce(function(sum,p){return sum+1+p.names.length},0),ht=Math.max(30,leftLines*11+10,rightLines*9.5+it.c.length*2+8),top=yy,bottom=yy-ht;
    rect(30,bottom,535,ht,it.kind==="song"?"0.96 0.97 0.98":"1 1 1");
    rect(30,bottom,45,ht,"0.94 0.96 0.98");
    line(30,bottom,565,bottom,"0.82 0.85 0.89",0.55);line(75,bottom,75,top);line(320,bottom,320,top);
@@ -217,8 +217,8 @@ function sharePDF(w){
    it.b.forEach(function(t,i){txt(84,top-14-(it.a.length+i)*11,t,7.5,false,"0.38 0.41 0.45 rg")});
    var ay=top-11;
    it.c.forEach(function(person){
-    if(person.role){txt(328,ay,person.role,6.5,true,"0.43 0.48 0.54 rg");ay-=9}
-    person.names.forEach(function(nameLine){txt(328,ay,nameLine,7.8,true,"0.13 0.18 0.24 rg");ay-=9});
+    if(person.role){txt(328,ay,person.role.toUpperCase(),6.3,true,"0.43 0.48 0.54 rg");ay-=8}
+    person.names.forEach(function(nameLine){txt(328,ay,nameLine,8.1,true,"0.13 0.18 0.24 rg");ay-=9.5});
     ay-=2;
    });
    yy=bottom;
