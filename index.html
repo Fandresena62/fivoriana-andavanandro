@@ -148,7 +148,7 @@ var WK="",EM=0,YR="",SM="";
 var WT=["Herinandro tsotra","Fitsidihan’ny Mpiandraikitry ny Faritra","Fivoriambe rezionaly","Fivoriamben’ny faritra","Fahatsiarovana","Tsy misy fivoriana"];
 function lastD(n,d){var r="";S.w.forEach(function(w){if(w.d<d&&w.d>r&&!w.z&&ppl(w).indexOf(n)>=0)r=w.d});return r}
 function fdt(d){return d?d.split("-").reverse().join("/"):""}
-function homeH(){var card=function(t,l){return '<div class="hc"><h3>'+t+'</h3>'+l.map(function(x){return '<button data-a="go" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'};
+function homeH(){var card=function(t,l){return '<div class="hc"><h3>'+t+'</h3>'+l.map(function(x){return '<button data-a="'+(x[0]=="view"?"tab":"go")+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>'};
  return '<div class="hg">'+ministryCard()+card("Fivoriana",[["p","💎 Fivoriana andavanandro"],["view","🗓 Hijery fandaharana"],["s","📊 Famintinana anjara"],["t","📚 Taridalana"]])+card("Olona ao amin’ny fiangonana",[["o","👥 Olona ao amin’ny fiangonana"],["n","＋ Hanampy olona"]])+card("Fiangonana",[["o","⚙ Fanamboarana sy tahiry"],["g","❓ Toro-lalana"]])+'</div>'}
 function isLocalNeeds(x){return /zavatra\s+ilain.{0,2}ny\s+fiangonana/i.test((x&&x.t)||"")}
 function viewDetails(w){var c=JSON.parse(JSON.stringify(w)),lib=libG();function fill(dst,src){if(dst&&!dst.d&&src)dst.d=src}var raw=lib.filter(function(e){return e.t}).map(function(e){try{return parseWB(e.t,e.y,e.m).map(bld)}catch(_){return []}}).reduce(function(a,b){return a.concat(b)},[]).filter(function(x){return x.d==w.d})[0];if(raw){fill(c.a,raw.a&&raw.a.k);fill(c.g,raw.g&&raw.g.k);fill(c.k,raw.k&&raw.k.k);c.f.forEach(function(x,i){fill(x,raw.f[i]&&raw.f[i].k)});c.l.forEach(function(x,i){fill(x,raw.l[i]&&raw.l[i].k)})}return c}
